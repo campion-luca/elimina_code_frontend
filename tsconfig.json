@@ -1,0 +1,15 @@
+{
+
+  "compilerOptions": {
+    "baseUrl": ".",          // obbligatorio per usare "paths"
+    "paths": {
+      "@/*": ["src/*"]       // ora l’alias è qui, dove ShadCN lo cerca
+    }
+  },
+
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}
