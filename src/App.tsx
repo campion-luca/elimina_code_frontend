@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 function App() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-200 to-purple-300">
@@ -10,6 +11,13 @@ function App() {
         </p>
       </div>
     </div>
+=======
+import LoginPage from "./feature/login/page/LoginPage";
+
+export default function App() {
+  return (
+    < LoginPage />
+>>>>>>> d0e3be778c8f5b721a9c65ebffdfcb9d513364bd
   );
 }
 
