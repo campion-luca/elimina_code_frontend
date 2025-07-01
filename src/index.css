@@ -1,11 +1,8 @@
-
+@import "tailwindcss";
 @import "tw-animate-css";
-
 @custom-variant dark (&:is(.dark *));
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -19,7 +16,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-foreground: var(--primary-foreground); 
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -118,7 +115,7 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
+ /* body {
     @apply bg-background text-foreground;
-  }
+  }*/
 }
