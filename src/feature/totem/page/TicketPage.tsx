@@ -25,11 +25,11 @@ export function TicketPage() {
           return;
         }
 
-        const response = await axios.get("http://localhost:3000/api/view-services", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
+        const response = await axios.get(`${import.meta.env.VITE_API_URL}/view-services`, {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          });
 
         const data = response.data;
 
@@ -57,7 +57,7 @@ export function TicketPage() {
       }
 
       const response = await axios.post(
-        "http://localhost:3000/api/create-tickets",
+        `${import.meta.env.VITE_API_URL}/create-tickets`,
         { codiceTipoServizio },
         {
           headers: {
@@ -65,6 +65,7 @@ export function TicketPage() {
           },
         }
       );
+      
 
       const data = response.data;
 
