@@ -1,8 +1,11 @@
-import LoginPage from "./feature/login/page/LoginPage";
+
+import AppRoutes from "./routes/AppRoutes";
 
 function App() {
   return (
-    <LoginPage />
+    <>
+     <AppRoutes />
+    </>
   );
 }
 
