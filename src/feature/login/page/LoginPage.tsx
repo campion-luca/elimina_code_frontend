@@ -29,7 +29,7 @@ const LoginPage = () => {
             code: codiceChiamata
         });
         console.log("Login OK:", res.data);
-        localStorage.setItem('token', res.data.token);
+        localStorage.setItem('token', res.data.access_token);
 
     } catch (err) {
         console.error("Errore:", err);
