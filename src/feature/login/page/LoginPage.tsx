@@ -29,7 +29,7 @@ const LoginPage = () => {
             code: codiceChiamata
         });
         console.log("Login OK:", res.data);
-        localStorage.setItem('token', res.data.token);
+        localStorage.setItem('token', res.data.access_token);
 
     } catch (err) {
         console.error("Errore:", err);
@@ -37,6 +37,11 @@ const LoginPage = () => {
 
     setChiamata(''); //svuotamento celle
 };
+
+const token = () => {
+
+    console.log(localStorage.getItem('token'))
+}
 
 
     return (
@@ -99,6 +104,7 @@ const LoginPage = () => {
 
 
                 <Button variant="outline" className='mt-[40px]' onClick={handleSubmit}>Invia</Button>
+                <Button onClick={token}>GET token</Button>
             </div>
         </>
 
