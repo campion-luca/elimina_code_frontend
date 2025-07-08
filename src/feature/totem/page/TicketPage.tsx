@@ -18,7 +18,7 @@ export function TicketPage() {
       setError("Token non trovato. Effettua il login.");
       return;
     }
-
+// CREA TICKET PRENDI SPUNTO
     try {
       const data = await creaTicket(token, codiceTipoServizio);
       if (data.esito === "OK") {

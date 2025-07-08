@@ -8,11 +8,13 @@ import {
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 
 
 const LoginPage = () => {
-
+    
+    const navigate = useNavigate();
 
     // controlli pre chiamata
     const [chiamata, setChiamata] = useState("")
@@ -30,6 +32,8 @@ const LoginPage = () => {
         });
         console.log("Login OK:", res.data);
         localStorage.setItem('token', res.data.access_token);
+
+        navigate('/scelta-modalita')
 
     } catch (err) {
         console.error("Errore:", err);
