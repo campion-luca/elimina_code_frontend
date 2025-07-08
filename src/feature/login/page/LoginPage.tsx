@@ -42,11 +42,6 @@ const LoginPage = () => {
     setChiamata(''); //svuotamento celle
 };
 
-const token = () => {
-
-    console.log(localStorage.getItem('token'))
-}
-
 
     return (
 
@@ -108,7 +103,6 @@ const token = () => {
 
 
                 <Button variant="outline" className='mt-[40px]' onClick={handleSubmit}>Invia</Button>
-                <Button onClick={token}>GET token</Button>
             </div>
         </>
 
