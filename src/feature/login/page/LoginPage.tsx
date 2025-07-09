@@ -20,7 +20,7 @@ const LoginPage = () => {
     const [chiamata, setChiamata] = useState("")
 
 
-    // chiamata API x login
+    // chiamata API function
     const handleSubmit = async () => {
 
     const codiceChiamata = chiamata.slice(0, 3) + "_" + chiamata.slice(3);
