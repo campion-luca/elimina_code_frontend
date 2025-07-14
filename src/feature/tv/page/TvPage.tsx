@@ -141,7 +141,7 @@ const TvPage = () => {
 
       <div className="w-3/4">
         <div className="grid grid-cols-2 bg-sky-700 text-white text-lg ps-14 pb-8 pt-10">
-          <p className="text-8xl font-bold ps-9 text-shadow-lg">Prenotazione</p>
+          <p className="text-8xl font-bold ps-9 text-shadow-lg">Numero</p>
           <p className="text-8xl font-bold ps-25 text-shadow-lg">Sportello</p>
         </div>
 
