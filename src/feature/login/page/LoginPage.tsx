@@ -22,8 +22,8 @@ const LoginPage = () => {
 
     // chiamata API function
     const handleSubmit = async () => {
-
-    const codiceChiamata = chiamata.slice(0, 3) + "_" + chiamata.slice(3);
+    const upperChiamata = chiamata.toUpperCase()    
+    const codiceChiamata = upperChiamata.slice(0, 3) + "_" + upperChiamata.slice(3);
     alert(codiceChiamata);
 
     try {
