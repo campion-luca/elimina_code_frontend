@@ -27,7 +27,7 @@ const LoginPage = () => {
     alert(codiceChiamata);
 
     try {
-        const res = await axios.post("http://localhost:3000/auth/login", {
+        const res = await axios.post("http://localhost:3000/api/auth/login", {
             code: codiceChiamata
         });
         console.log("Login OK:", res.data);
