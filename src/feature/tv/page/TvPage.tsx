@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react';
 import logo from '../../../assets/AMAG-logo.png'
 import axios from 'axios';
 
-// TypeScript VUOLE la tippizzazione totale, dunque anche la risposta API
-// questo è un test, basta cambiare in base ai dati che tornano dalla "reale futura"
+
 // -------------------------------------------------------------------------------
 type Ticket = {
   idTicket: string;
@@ -44,8 +43,15 @@ const TvPage = () => {
 
     const fetchUsers = async () => {
       try {
+        const token = localStorage.getItem("token");
+
         const response = await axios.get<ApiResponse>(
           "http://localhost:3000/api/pending-tickets",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`
+            },
+          }
         );
         setCode(response.data.data);
         console.log('Ritorno della fetch', response.data.data);
