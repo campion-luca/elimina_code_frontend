@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import logo from '../../../assets/AMAG-logo.png'
 import axios from 'axios';
 
-
 // -------------------------------------------------------------------------------
 type Ticket = {
   idTicket: string;
@@ -26,7 +25,6 @@ const TvPage = () => {
   const [code, setCode] = useState<Ticket[]>([]);
   // const [loading, setLoading] = useState<boolean>(true);
   const [now, setNow] = useState(new Date());
-
 
   // orario aggiornato
   useEffect(() => {
@@ -53,7 +51,12 @@ const TvPage = () => {
             },
           }
         );
-        setCode(response.data.data);
+        if (Array.isArray(response.data.data)) {
+          setCode(response.data.data);
+        } else {
+          alert('ERRORE UNDEFINED')
+          setCode([]);
+        }
         console.log('Ritorno della fetch', response.data.data);
 
       } catch (error) {
@@ -101,7 +104,8 @@ const TvPage = () => {
         {/* MT-10 O ZERO ??? */}
         <div className="divide-y text-8xl">
 
-          {code.slice(0, 8).map((item) => (
+
+          {(code ?? []).slice(0, 8).map((item) => (
             <div key={item.idTicket} className="grid grid-cols-2 px-7 py-6 odd:bg-blue-300">
               <p className='ms-50'>{item.lettTipoServ}{item.numero}</p>
               <p className='ms-71'>{item.numCoda}</p>
