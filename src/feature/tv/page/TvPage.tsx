@@ -5,31 +5,26 @@ import axios from 'axios';
 // TypeScript VUOLE la tippizzazione totale, dunque anche la risposta API
 // questo è un test, basta cambiare in base ai dati che tornano dalla "reale futura"
 // -------------------------------------------------------------------------------
-type User = {
-  id: number;
-  email: string;
-  first_name: string;
-  last_name: string;
-  avatar: string;
-};
-
-type SupportInfo = {
-  url: string;
-  text: string;
+type Ticket = {
+  idTicket: string;
+  codiceAzienda: string;
+  codServ: string;
+  canServ: string;
+  codTipoServ: string;
+  lettTipoServ: string; // es: "A"
+  descTipoServ: string;
+  numero: string;       // es: "42"
+  numCoda: string;      // sportello: es. "2"
+  chiamato: boolean;
 };
 
 type ApiResponse = {
-  page: number;
-  per_page: number;
-  total: number;
-  total_pages: number;
-  data: User[];
-  support: SupportInfo;
+  data: Ticket[];
 };
 
 const TvPage = () => {
 
-  const [code, setCode] = useState<User[]>([]);
+  const [code, setCode] = useState<Ticket[]>([]);
   // const [loading, setLoading] = useState<boolean>(true);
   const [now, setNow] = useState(new Date());
 
@@ -53,7 +48,7 @@ const TvPage = () => {
           "http://localhost:3000/api/pending-tickets",
         );
         setCode(response.data.data);
-        console.log('Ritorno della fetch', code);
+        console.log('Ritorno della fetch', response.data.data);
 
       } catch (error) {
         console.error("Errore durante il recupero utenti:", error);
@@ -64,7 +59,6 @@ const TvPage = () => {
     };
 
     fetchUsers();
-
     const intervalId = setInterval(fetchUsers, 1000);
 
     return () => clearInterval(intervalId);
@@ -102,9 +96,9 @@ const TvPage = () => {
         <div className="divide-y text-8xl">
 
           {code.slice(0, 8).map((item) => (
-            <div key={item.id} className="grid grid-cols-2 px-7 py-6 odd:bg-blue-300">
-              <p className='ms-50'>{item.first_name}</p>
-              <p className='ms-71'>{item.id}</p>
+            <div key={item.idTicket} className="grid grid-cols-2 px-7 py-6 odd:bg-blue-300">
+              <p className='ms-50'>{item.lettTipoServ}{item.numero}</p>
+              <p className='ms-71'>{item.numCoda}</p>
             </div>
           ))}
 
