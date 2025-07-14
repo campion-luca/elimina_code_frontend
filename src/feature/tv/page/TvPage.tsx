@@ -30,7 +30,7 @@ type ApiResponse = {
 const TvPage = () => {
 
   const [code, setCode] = useState<User[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
+  // const [loading, setLoading] = useState<boolean>(true);
   const [now, setNow] = useState(new Date());
 
 
@@ -50,25 +50,25 @@ const TvPage = () => {
     const fetchUsers = async () => {
       try {
         const response = await axios.get<ApiResponse>(
-          "https://reqres.in/api/users?page=2",
-          {
-            headers: {
-              'x-api-key': 'reqres-free-v1'
-            }
-          }
+          "http://localhost:3000/api/pending-tickets",
         );
         setCode(response.data.data);
+        console.log('Ritorno della fetch', code);
 
       } catch (error) {
         console.error("Errore durante il recupero utenti:", error);
 
       } finally {
-        setLoading(false);
+        // setLoading(false);
       }
     };
 
     fetchUsers();
-  }, []); // ogni quanto la eseguiamo?
+
+    const intervalId = setInterval(fetchUsers, 1000);
+
+    return () => clearInterval(intervalId);
+  }, []);
 
 
   return (
