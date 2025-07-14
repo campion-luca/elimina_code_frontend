@@ -32,41 +32,77 @@ const TvPage = () => {
 
   // chiamata API ogni secondo
   useEffect(() => {
-
+    // Funzione asincrona per recuperare i ticket pendenti dal backend
     const fetchUsers = async () => {
       try {
+        // Recupera il token di autenticazione salvato nel localStorage
         const token = localStorage.getItem("token");
-
+  
+        // Effettua una chiamata HTTP GET all'endpoint dei ticket pendenti
         const response = await axios.get<Ticket[]>(
           "http://localhost:3000/api/pending-tickets",
           {
             headers: {
-              Authorization: `Bearer ${token}`
+              // Inserisce il token nell'intestazione Authorization
+              Authorization: `Bearer ${token}`,
             },
           }
         );
-
+  
+        // Verifica che la risposta sia un array (per evitare errori se il server risponde con altro)
         if (Array.isArray(response.data)) {
-          setCode(response.data);
+  
+          // Se l'array contiene almeno un elemento
+          if (response.data.length > 0) {
+  
+            // Aggiorna lo stato `code` con i nuovi ticket
+            setCode((prev) => {
+              // Filtra solo i ticket nuovi (che non sono già nello stato precedente)
+              const newTickets = response.data.filter(
+                (newItem) =>
+                  !prev.some((oldItem) => oldItem.idTicket === newItem.idTicket)
+              );
+  
+              // Crea un nuovo array mettendo i ticket nuovi davanti ai vecchi
+              const updated = [...newTickets, ...prev];
+  
+              // Rimuove i duplicati dall'array combinato, tenendo solo un ticket per idTicket
+              const unique = updated.reduce<Ticket[]>((acc, item) => {
+                // Aggiunge il ticket solo se non è già presente
+                if (!acc.some((t) => t.idTicket === item.idTicket)) {
+                  acc.push(item);
+                }
+                return acc; // ritorna l'accumulatore aggiornato
+              }, []);
+  
+              // Ritorna solo i primi 7 ticket (per esempio per limitarne la visualizzazione)
+              return unique.slice(0, 7);
+            });
+          }
         } else {
-          alert('ERRORE UNDEFINED');
-          setCode([]);
+          // Se il server non ha restituito un array, avvisa tramite console
+          console.warn("Risposta inattesa dal server (non è un array)");
         }
-
-        console.log('Ritorno della fetch', response.data);
-
+  
+        // Logga in console i dati ricevuti (utile per debug)
+        console.log("Ritorno della fetch", response.data);
+  
       } catch (error) {
+        // Se si verifica un errore durante la chiamata HTTP, lo stampa in console
         console.error("Errore durante il recupero utenti:", error);
       }
     };
-
-    fetchUsers(); // prima chiamata immediata
-
-    const intervalId = setInterval(fetchUsers, 1000); // ogni secondo
-
+  
+    // Chiamata iniziale della funzione appena il componente viene montato
+    fetchUsers();
+  
+    // Imposta un intervallo per richiamare la funzione ogni 1 secondo (1000 ms)
+    const intervalId = setInterval(fetchUsers, 1000);
+  
+    // Quando il componente viene smontato, cancella l'intervallo per evitare memory leak
     return () => clearInterval(intervalId);
-  }, []);
-
+  }, []); // L'array vuoto fa sì che useEffect venga eseguito solo al primo render
+  
   return (
     <div className="flex h-screen text-sm font-semibold text-black-800">
       <div className="w-1/4 bg-sky-700 text-white flex flex-col items-center justify-between">
