@@ -21,6 +21,27 @@ const TvPage = () => {
   const [code, setCode] = useState<Ticket[]>([]);
   const [now, setNow] = useState(new Date());
 
+  // full screen automatico all'avvio
+  const goFullscreen = () => {
+    const elem = document.documentElement as HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void>;
+      msRequestFullscreen?: () => Promise<void>;
+    };
+
+    if (elem.requestFullscreen) {
+      elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) {
+      elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) {
+      elem.msRequestFullscreen();
+    }
+  };
+
+  useEffect(() => {
+    goFullscreen();
+  })
+
+
   // aggiorna orario ogni secondo
   useEffect(() => {
     const timerId = setInterval(() => {
