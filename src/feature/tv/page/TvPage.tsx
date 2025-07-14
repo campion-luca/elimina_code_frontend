@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import logo from '../../../assets/AMAG-logo.png'
+import logo from '../../../assets/AMAG-logo.png';
 import axios from 'axios';
 
 // -------------------------------------------------------------------------------
@@ -16,34 +16,28 @@ type Ticket = {
   chiamato: boolean;
 };
 
-type ApiResponse = {
-  data: Ticket[];
-};
-
 const TvPage = () => {
 
   const [code, setCode] = useState<Ticket[]>([]);
-  // const [loading, setLoading] = useState<boolean>(true);
   const [now, setNow] = useState(new Date());
 
-  // orario aggiornato
+  // aggiorna orario ogni secondo
   useEffect(() => {
     const timerId = setInterval(() => {
       setNow(new Date());
     }, 1000);
 
-    return () => clearInterval(timerId); // ferma il timer, per evitare che giri in background
+    return () => clearInterval(timerId);
   }, []);
 
-
-  // chiamata API function
+  // chiamata API ogni secondo
   useEffect(() => {
 
     const fetchUsers = async () => {
       try {
         const token = localStorage.getItem("token");
 
-        const response = await axios.get<ApiResponse>(
+        const response = await axios.get<Ticket[]>(
           "http://localhost:3000/api/pending-tickets",
           {
             headers: {
@@ -51,36 +45,31 @@ const TvPage = () => {
             },
           }
         );
-        if (Array.isArray(response.data.data)) {
-          setCode(response.data.data);
+
+        if (Array.isArray(response.data)) {
+          setCode(response.data);
         } else {
-          alert('ERRORE UNDEFINED')
+          alert('ERRORE UNDEFINED');
           setCode([]);
         }
-        console.log('Ritorno della fetch', response.data.data);
+
+        console.log('Ritorno della fetch', response.data);
 
       } catch (error) {
         console.error("Errore durante il recupero utenti:", error);
-
-      } finally {
-        // setLoading(false);
       }
     };
 
-    fetchUsers();
-    const intervalId = setInterval(fetchUsers, 1000);
+    fetchUsers(); // prima chiamata immediata
+
+    const intervalId = setInterval(fetchUsers, 1000); // ogni secondo
 
     return () => clearInterval(intervalId);
   }, []);
 
-
   return (
-
     <div className="flex h-screen text-sm font-semibold text-black-800">
-
       <div className="w-1/4 bg-sky-700 text-white flex flex-col items-center justify-between">
-
-
         <div className="self-start w-4/6">
           <img src={logo} alt="CADF logo" className="w-full max-w-[700px] object-contain ps-3" />
         </div>
@@ -90,33 +79,26 @@ const TvPage = () => {
           <p>{now.toLocaleTimeString()}</p>
         </div>
 
-
         <div />
       </div>
 
       <div className="w-3/4">
-
         <div className="grid grid-cols-2 bg-sky-700 text-white text-lg ps-14 pb-8 pt-10">
           <p className="text-8xl font-bold ps-9 text-shadow-lg">Prenotazione</p>
           <p className="text-8xl font-bold ps-25 text-shadow-lg">Sportello</p>
         </div>
 
-        {/* MT-10 O ZERO ??? */}
         <div className="divide-y text-8xl">
-
-
           {(code ?? []).slice(0, 8).map((item) => (
             <div key={item.idTicket} className="grid grid-cols-2 px-7 py-6 odd:bg-blue-300">
               <p className='ms-50'>{item.lettTipoServ}{item.numero}</p>
               <p className='ms-71'>{item.numCoda}</p>
             </div>
           ))}
-
         </div>
       </div>
     </div>
-  )
-}
-
+  );
+};
 
 export default TvPage;
