@@ -39,7 +39,7 @@ const TvPage = () => {
 
   useEffect(() => {
     goFullscreen();
-  })
+  }, []); // component did mount
 
 
   // aggiorna orario ogni secondo
