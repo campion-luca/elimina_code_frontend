@@ -23,6 +23,19 @@ const TvPage = () => {
 
   useEffect(() => {
     goFullscreen();
+<<<<<<< HEAD
+=======
+  }, []); // component did mount
+
+
+  // aggiorna orario ogni secondo
+  useEffect(() => {
+    const timerId = setInterval(() => {
+      setNow(new Date());
+    }, 1000);
+
+    return () => clearInterval(timerId);
+>>>>>>> f2da0603dc15b47940ab734622db9611a34f1ac2
   }, []);
 
   return (
