@@ -46,7 +46,7 @@ const TvPage = () => {
           <p className="text-8xl font-bold ps-25 text-shadow-lg">Sportello</p>
         </div>
 
-        <TicketDisplay initialTickets={initialTickets} liveTickets={liveTickets} />
+        <TicketDisplay  liveTickets={liveTickets} initialTickets={initialTickets} />
       </div>
     </div>
   );

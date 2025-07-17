@@ -13,7 +13,7 @@ export const useTickets = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // fetch iniziale dei 7 ultimi ticket
+  // fetch iniziale dei 7 ticket ultimi
   useEffect(() => {
     const fetch = async () => {
       const token = localStorage.getItem('token');
