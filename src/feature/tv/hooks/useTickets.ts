@@ -36,8 +36,14 @@ export const useTickets = () => {
   // fetch dei ticket live ogni secondo
   useEffect(() => {
     const fetch = async () => {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        console.error('Token non trovato in localStorage.');
+        return;
+      }
+
       try {
-        const data = await fetchPendingTickets();
+        const data = await fetchPendingTickets(token);
 
         setLiveTickets((prev) => {
           const newItems = data.filter(
