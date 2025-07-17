@@ -2,7 +2,7 @@ import type { Servizio } from "../types/Service";
 
 type TicketCardProps = {
   servizio: Servizio;
-  onClick: (codiceTipoServizio: string) => void;
+  onClick: (codiceTipoServizio: string, codiceCoda: number) => void;
 };
 
 export function TicketCard({ servizio, onClick }: TicketCardProps) {
@@ -11,11 +11,12 @@ export function TicketCard({ servizio, onClick }: TicketCardProps) {
     descrizioneCoda,
     numUtentiAttesa,
     codiceTipoServizio,
+    codiceCoda,
   } = servizio;
 
   return (
     <button
-      onClick={() => onClick(codiceTipoServizio)}
+      onClick={() => onClick(codiceTipoServizio, codiceCoda)}
       className="relative bg-blue-600 text-white flex items-center rounded-lg overflow-hidden p-8 my-4 cursor-pointer transition-transform duration-200 hover:scale-[1.02]"
     >
       <span className="absolute w-10 h-10 bg-white rounded-full top-1/2 -left-5 transform -translate-y-1/2 z-10" />
