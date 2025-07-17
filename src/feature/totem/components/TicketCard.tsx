@@ -1,4 +1,4 @@
-import type { Servizio } from "@/types";
+import type { Servizio } from "../types/Service";
 
 type TicketCardProps = {
   servizio: Servizio;
@@ -8,7 +8,7 @@ type TicketCardProps = {
 export function TicketCard({ servizio, onClick }: TicketCardProps) {
   const {
     letteraTipoServizio,
-    descrizioneTipoServizio,
+    descrizioneCoda,
     numUtentiAttesa,
     codiceTipoServizio,
   } = servizio;
@@ -27,7 +27,8 @@ export function TicketCard({ servizio, onClick }: TicketCardProps) {
 
       <div className="flex-grow z-20 text-center">
         <h3 className="text-2xl font-semibold mb-2 font-sans">
-          {descrizioneTipoServizio}
+          {/* MEGLIO USARE QUESTO PIUTTOSTO CHE "descrizioneTipoServizio" */}
+          {descrizioneCoda}
         </h3>
 
         <ul className="list-none pl-0">

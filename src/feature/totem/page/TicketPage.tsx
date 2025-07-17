@@ -20,7 +20,7 @@ export function TicketPage() {
     }
 // CREA TICKET PRENDI SPUNTO
     try {
-      const data = await creaTicket(token, codiceTipoServizio);
+      const data = await creaTicket(codiceTipoServizio);
       if (data.esito === "OK") {
         setTicketGenerato(data);
         reload();
