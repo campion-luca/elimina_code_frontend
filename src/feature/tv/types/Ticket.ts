@@ -10,4 +10,3 @@ export type Ticket = {
     numCoda: string;
     chiamato: boolean;
   };
-  

@@ -17,7 +17,7 @@ export function useServizi() {
       try {
         const data = await fetchServizi(token);
         if (data.esito === "OK") {
-          setServizi(data.unitaServizio);
+          setServizi(data.unitaServizioCode);
         } else {
           setError(data.errorMessage || "Errore nel caricamento dei servizi.");
         }
@@ -32,4 +32,3 @@ export function useServizi() {
   
     return { servizi, error, setError, reload: loadServizi };
   }
-  

@@ -1,8 +1,13 @@
 // src/api/ticketApi.ts
 import axiosInstance from '@/api/axiosInstance';
+import type { Service } from '../types/Service';
 
-export const fetchServizi = async () => {
-  const response = await axiosInstance.get('/view-services');
+export const fetchServizi = async (token: string): Promise<Service> => {
+  const response = await axiosInstance.get('/view-services', {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    }
+  });
   return response.data;
 };
 
