@@ -27,7 +27,7 @@ const TvPage = () => {
 
   return (
     <div className="flex h-screen text-sm font-semibold text-black-800">
-      <div className="w-1/4 bg-sky-700 text-white flex flex-col items-center justify-between">
+      <div className="w-1/4 bg-blue-500 text-white flex flex-col items-center justify-between">
         <div className="self-start w-4/6">
           <img src={logo} alt="CADF logo" className="w-full max-w-[700px] object-contain ps-3" />
         </div>
@@ -41,7 +41,7 @@ const TvPage = () => {
       </div>
 
       <div className="w-3/4">
-        <div className="grid grid-cols-2 bg-sky-700 text-white text-lg ps-14 pb-8 pt-10">
+        <div className="grid grid-cols-2 bg-blue-500 text-white text-lg ps-14 pb-8 pt-10">
           <p className="text-8xl font-bold ps-9 text-shadow-lg">Numero</p>
           <p className="text-8xl font-bold ps-25 text-shadow-lg">Sportello</p>
         </div>
