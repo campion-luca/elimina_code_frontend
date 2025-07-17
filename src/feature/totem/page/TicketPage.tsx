@@ -11,7 +11,7 @@ export function TicketPage() {
   const { servizi, error, setError, reload  } = useServizi();
   const [ticketGenerato, setTicketGenerato] = useState<TicketResponse | null>(null);
 
-  const handleTicketClick = async (codiceTipoServizio: string) => {
+  const handleTicketClick = async (codiceTipoServizio: string, codiceCoda: number) => {
     setError(null);
     const token = localStorage.getItem("token");
     if (!token) {
@@ -20,7 +20,7 @@ export function TicketPage() {
     }
 // CREA TICKET PRENDI SPUNTO
     try {
-      const data = await creaTicket(codiceTipoServizio);
+      const data = await creaTicket(codiceTipoServizio, codiceCoda);
       if (data.esito === "OK") {
         setTicketGenerato(data);
         reload();
@@ -57,8 +57,8 @@ export function TicketPage() {
             <TicketCard
               key={servizio.codiceTipoServizio}
               servizio={servizio}
-              onClick={(codice) =>
-                handleTicketClick(codice.toString().padStart(2, '0'))
+              onClick={(codice, codiceCoda) =>
+                handleTicketClick(codice.toString().padStart(2, '0'), codiceCoda)
               }
             />
           ))}

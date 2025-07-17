@@ -11,10 +11,10 @@ export const fetchServizi = async (token: string): Promise<Service> => {
   return response.data;
 };
 
-export const creaTicket = async (codiceTipoServizio: string) => {
+export const creaTicket = async (codiceTipoServizio: string, codiceCoda: number) => {
   const response = await axiosInstance.post(
     '/create-tickets',
-    { codiceTipoServizio }
+    { codiceTipoServizio, codiceCoda }
   );
   return response.data;
 };
