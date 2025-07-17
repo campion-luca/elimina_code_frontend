@@ -1,4 +1,4 @@
-import logo from '@/assets/AMAG-logo.png';
+import logo from '@/assets/logo-AMAG-svg.svg';
 import TicketDisplay from '../components/TicketDisplay';
 import { useTickets } from '../hooks/useTickets';
 import { useEffect } from 'react';
@@ -29,7 +29,7 @@ const TvPage = () => {
     <div className="flex h-screen text-sm font-semibold text-black-800">
       <div className="w-1/4 bg-blue-500 text-white flex flex-col items-center justify-between">
         <div className="self-start w-4/6">
-          <img src={logo} alt="CADF logo" className="w-full max-w-[700px] object-contain ps-3" />
+          <img src={logo} alt="CADF logo" className=" max-w-[700px] object-contain ps-3" />
         </div>
 
         <div className="text-center text-6xl uppercase font-bold text-shadow-lg">
