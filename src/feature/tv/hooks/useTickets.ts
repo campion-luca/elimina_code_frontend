@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { Ticket } from '../types/Ticket';
-import { fetchPendingTickets } from '../api/tickets';
+import { fetchPendingTickets, fetchLastTickets } from '../api/tickets';
 
 export const useTickets = () => {
-  const [tickets, setTickets] = useState<Ticket[]>([]);
+  const [initialTickets, setInitialTickets] = useState<Ticket[]>([]);
+  const [liveTickets, setLiveTickets] = useState<Ticket[]>([]);
   const [now, setNow] = useState(new Date());
 
   // orologio
@@ -12,35 +13,53 @@ export const useTickets = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // fetch dei ticket ogni secondo
+  // fetch iniziale dei 7 ultimi ticket
   useEffect(() => {
     const fetch = async () => {
-      try {
-        const data = await fetchPendingTickets();
-        if (!Array.isArray(data)) return;
+      const token = localStorage.getItem('token');
+      if (!token) {
+        console.error('Token non trovato in localStorage.');
+        return;
+      }
 
-        setTickets((prev) => {
-          const newItems = data.filter(
-            (t) => !prev.some((p) => p.idTicket === t.idTicket)
-          );
-          const combined = [...newItems, ...prev];
-          const unique = combined.reduce<Ticket[]>((acc, item) => {
-            if (!acc.some((t) => t.idTicket === item.idTicket)) {
-              acc.push(item);
-            }
-            return acc;
-          }, []);
-          return unique.slice(0, 7);
-        });
-      } catch (err) {
-        console.error("Errore nel recupero dei ticket:", err);
+      try {
+        const data = await fetchLastTickets(token);
+        setInitialTickets(data.slice(0, 7));
+      } catch (error) {
+        console.error('Errore nella fetch iniziale dei ticket:', error);
       }
     };
 
     fetch();
-    const intervalId = setInterval(fetch, 1000);
-    return () => clearInterval(intervalId);
   }, []);
 
-  return { tickets, now };
+  // fetch dei ticket live ogni secondo
+  useEffect(() => {
+    const fetch = async () => {
+      try {
+        const data = await fetchPendingTickets();
+
+        setLiveTickets((prev) => {
+          const newItems = data.filter(
+            (t) => !prev.some((p) => p.idTicket === t.idTicket) &&
+                   !initialTickets.some((i) => i.idTicket === t.idTicket)
+          );
+          const combined = [...newItems, ...prev];
+          return combined.slice(0, 7);
+        });
+      } catch (error) {
+        console.error('Errore nella fetch dei ticket live:', error);
+      }
+    };
+
+    fetch();
+    const interval = setInterval(fetch, 1000);
+    return () => clearInterval(interval);
+  }, [initialTickets]); // Dipendenza importante!
+
+  return {
+    initialTickets,
+    liveTickets,
+    now,
+  };
 };

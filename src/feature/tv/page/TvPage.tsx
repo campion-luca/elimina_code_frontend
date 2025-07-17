@@ -4,7 +4,7 @@ import { useTickets } from '../hooks/useTickets';
 import { useEffect } from 'react';
 
 const TvPage = () => {
-  const { tickets, now } = useTickets();
+  const { initialTickets, liveTickets, now } = useTickets();
 
   const goFullscreen = () => {
     const elem = document.documentElement as HTMLElement & {
@@ -46,7 +46,7 @@ const TvPage = () => {
           <p className="text-8xl font-bold ps-25 text-shadow-lg">Sportello</p>
         </div>
 
-        <TicketDisplay tickets={tickets} />
+        <TicketDisplay initialTickets={initialTickets} liveTickets={liveTickets} />
       </div>
     </div>
   );
