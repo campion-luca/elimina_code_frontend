@@ -33,7 +33,7 @@ export const useTickets = () => {
           );
           const combined = [...newItems, ...prev];
 
-          return combined.slice(0, 6);
+          return combined
         });
       } catch (error) {
         console.error('Errore nella fetch dei ticket live:', error);
@@ -43,7 +43,7 @@ export const useTickets = () => {
     fetch();
     const interval = setInterval(fetch, 1000);
     return () => clearInterval(interval);
-  }, []); // Dipendenza importante!
+  }, []);
 
 
     // fetch iniziale dei 7 ticket ultimi

@@ -8,8 +8,10 @@ interface Props {
 const TicketDisplay = ({liveTickets, initialTickets}: Props) => {
   const allTickets = [...liveTickets, ...initialTickets]
   .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
+  .reverse()
   .slice(0, 6);
 // .sort() -> per ordinarlo
+// .reverse() -> per metterlo in senso giusto FIFO
 // (a, b) -> perchè ho "2 array"
 // li unisce per mettere tutto in ordine dal più recente al più "vecchio"
 
