@@ -1,5 +1,5 @@
 // src/pages/TicketPage.tsx
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { TicketCard } from "../components/TicketCard";
@@ -10,6 +10,7 @@ import type { TicketResponse } from "@/types";
 export function TicketPage() {
   const { servizi, error, setError, reload  } = useServizi();
   const [ticketGenerato, setTicketGenerato] = useState<TicketResponse | null>(null);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null)
 
   const handleTicketClick = async (codiceTipoServizio: string, codiceCoda: number) => {
     setError(null);
@@ -24,6 +25,12 @@ export function TicketPage() {
       if (data.esito === "OK") {
         setTicketGenerato(data);
         reload();
+
+        if(timeoutRef.current) clearTimeout(timeoutRef.current)
+
+        timeoutRef.current = setTimeout(() => {
+          setTicketGenerato(null)
+        },4000);
       } else {
         setError(data.errorMessage || "Errore nella generazione del ticket.");
       }
@@ -32,6 +39,13 @@ export function TicketPage() {
       console.error(err?.response?.data || err);
     }
   };
+
+   // Pulisci il timeout quando il componente viene smontato
+  useEffect(() => {
+    return() => {
+      if(timeoutRef.current) clearTimeout(timeoutRef.current)
+   };
+  },[])
 
   return (
     <div className="min-h-screen flex flex-col">
