@@ -13,12 +13,13 @@ const TvPage = () => {
     };
 
     if (elem.requestFullscreen) {
-      elem.requestFullscreen();
+      elem.requestFullscreen();  // standard browser moderni
     } else if (elem.webkitRequestFullscreen) {
-      elem.webkitRequestFullscreen();
+      elem.webkitRequestFullscreen();  // Safari e vecchie versioni di Chrome
     } else if (elem.msRequestFullscreen) {
-      elem.msRequestFullscreen();
+      elem.msRequestFullscreen();  // Internet Explorer/Edge legacy
     }
+    // in alcuni browser potrebbe non funzionare comunque. Necessita di "click" alle volte
   };
 
   useEffect(() => {
