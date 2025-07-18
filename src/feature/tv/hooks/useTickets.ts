@@ -13,7 +13,7 @@ export const useTickets = () => {
     return () => clearInterval(interval);
   }, []);
 
-  
+
   // fetch dei ticket live ogni secondo
   useEffect(() => {
     const fetch = async () => {
@@ -33,7 +33,7 @@ export const useTickets = () => {
           );
           const combined = [...newItems, ...prev];
 
-          return combined.slice(0, 7);
+          return combined.slice(0, 6);
         });
       } catch (error) {
         console.error('Errore nella fetch dei ticket live:', error);
@@ -57,7 +57,7 @@ export const useTickets = () => {
 
       try {
         const data = await fetchLastTickets(token);
-        setInitialTickets(data.slice(0, 7));
+        setInitialTickets(data.slice(0, 6));
       } catch (error) {
         console.error('Errore nella fetch iniziale dei ticket:', error);
       }

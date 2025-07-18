@@ -6,7 +6,13 @@ interface Props {
 }
 
 const TicketDisplay = ({liveTickets, initialTickets}: Props) => {
-  const allTickets = [...liveTickets, ...initialTickets].slice(0, 7);
+  const allTickets = [...liveTickets, ...initialTickets]
+  .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
+  .slice(0, 6);
+// .sort() -> per ordinarlo
+// (a, b) -> perchè ho "2 array"
+// li unisce per mettere tutto in ordine dal più recente al più "vecchio"
+
 
   return (
     <div className="divide-y text-8xl">

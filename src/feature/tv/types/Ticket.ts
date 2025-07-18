@@ -9,4 +9,5 @@ export type Ticket = {
     numero: string;
     numCoda: string;
     chiamato: boolean;
+    created_at: Date;
   };
