@@ -5,8 +5,8 @@ interface Props {
   liveTickets: Ticket[];
 }
 
-const TicketDisplay = ({ initialTickets, liveTickets }: Props) => {
-  const allTickets = [...initialTickets, ...liveTickets].slice(0, 8);
+const TicketDisplay = ({liveTickets, initialTickets}: Props) => {
+  const allTickets = [...liveTickets, ...initialTickets].slice(0, 7);
 
   return (
     <div className="divide-y text-8xl">

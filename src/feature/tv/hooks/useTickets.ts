@@ -13,6 +13,7 @@ export const useTickets = () => {
     return () => clearInterval(interval);
   }, []);
 
+  
   // fetch dei ticket live ogni secondo
   useEffect(() => {
     const fetch = async () => {
