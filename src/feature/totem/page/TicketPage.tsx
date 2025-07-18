@@ -1,5 +1,5 @@
 // src/pages/TicketPage.tsx
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { TicketCard } from "../components/TicketCard";
@@ -10,6 +10,7 @@ import type { TicketResponse } from "@/types";
 export function TicketPage() {
   const { servizi, error, setError, reload  } = useServizi();
   const [ticketGenerato, setTicketGenerato] = useState<TicketResponse | null>(null);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null)
 
   const handleTicketClick = async (codiceTipoServizio: string, codiceCoda: number) => {
     setError(null);
@@ -24,6 +25,12 @@ export function TicketPage() {
       if (data.esito === "OK") {
         setTicketGenerato(data);
         reload();
+
+        if(timeoutRef.current) clearTimeout(timeoutRef.current)
+
+        timeoutRef.current = setTimeout(() => {
+          setTicketGenerato(null)
+        },4000);
       } else {
         setError(data.errorMessage || "Errore nella generazione del ticket.");
       }
@@ -32,6 +39,13 @@ export function TicketPage() {
       console.error(err?.response?.data || err);
     }
   };
+
+   // Pulisci il timeout quando il componente viene smontato
+  useEffect(() => {
+    return() => {
+      if(timeoutRef.current) clearTimeout(timeoutRef.current)
+   };
+  },[])
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -45,12 +59,20 @@ export function TicketPage() {
           </div>
         )}
 
-        {ticketGenerato && (
-          <div className="bg-green-100 text-green-700 p-4 rounded mb-4 text-center font-semibold">
-            Ticket generato: {ticketGenerato.letteraTipoServizio}
-            {ticketGenerato.numeroTicket}
-          </div>
-        )}
+{ticketGenerato && (
+  <div className="fixed inset-0 backdrop-blur-sm bg-black/30 flex items-center justify-center z-50">
+    <div className="bg-white shadow-2xl rounded-lg px-10 py-8 max-w-sm w-full text-center animate-fade-in-up">
+      <h2 className="text-2xl font-semibold text-green-700 mb-2">🎟️ Ticket Generato</h2>
+      <p className="text-4xl font-bold text-gray-800">
+        {ticketGenerato.letteraTipoServizio}
+        {ticketGenerato.numeroTicket}
+      </p>
+      <p className="mt-4 text-gray-600 text-sm">Attendere qualche secondo...</p>
+    </div>
+  </div>
+)}
+
+
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {servizi.map((servizio) => (
