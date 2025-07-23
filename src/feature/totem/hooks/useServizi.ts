@@ -1,7 +1,7 @@
 // src/hooks/useServizi.ts
 import { useEffect, useState } from "react";
 import { fetchServizi } from "../api/ticketApi";
-import type { Servizio } from "../../../types";
+import type { Servizio } from "../types/Service";
 
 export function useServizi() {
     const [servizi, setServizi] = useState<Servizio[]>([]);
