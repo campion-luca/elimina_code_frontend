@@ -6,7 +6,7 @@ import { playSound } from '../utils/audio';
 
 const TvPage = () => {
   const [audioUnlocked, setAudioUnlocked] = useState(false);
-  const { initialTickets, liveTickets, now } = useTickets(playSound);
+  const { initialTickets, liveTickets, now, lastCalledId } = useTickets(playSound);
 
   const goFullscreen = () => {
     const elem = document.documentElement as HTMLElement & {
@@ -62,7 +62,11 @@ const TvPage = () => {
             </div>
           </div>
 
-          <TicketDisplay liveTickets={liveTickets} initialTickets={initialTickets} />
+          <TicketDisplay
+              liveTickets={liveTickets}
+              initialTickets={initialTickets}
+              lastCalledId={lastCalledId}
+          />
         </div>
       </div>
   );

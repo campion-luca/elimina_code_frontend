@@ -7,6 +7,7 @@ export const useTickets = (play: () => void) => {
   const [liveTickets, setLiveTickets] = useState<Ticket[]>([]);
   const [initialTickets, setInitialTickets] = useState<Ticket[]>([]);
   const [now, setNow] = useState(new Date());
+  const [lastCalledId, setLastCalledId] = useState<string | null>(null);
 
 
   // orologio
@@ -36,7 +37,8 @@ export const useTickets = (play: () => void) => {
 
           if (newItems.length > 0) {
             play();
-            console.log('suono riprodotto');
+            setLastCalledId(newItems[0].idTicket);
+            setTimeout(() => setLastCalledId(null), 3000);
           }
           
           const combined = [...newItems, ...prev];
@@ -77,5 +79,6 @@ export const useTickets = (play: () => void) => {
     liveTickets,
     initialTickets,
     now,
+    lastCalledId,
   };
 };

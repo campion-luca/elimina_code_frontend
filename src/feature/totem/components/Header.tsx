@@ -1,9 +1,9 @@
-import logoFimm from "../../../assets/logo.svg"
+import logo from "@/assets/logo-AMAG-svg.svg";
 
 export function Header() {
     return (
-        <header className="py-4 flex items-center bg-blue-500">
-         <img src={logoFimm} className="h-10" />
+        <header className="flex items-center bg-white">
+            <img src={logo} alt="CADF logo" className="max-h-[100px] pl-5" />
         </header>
     );
   }
