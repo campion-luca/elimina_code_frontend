@@ -1,15 +1,12 @@
 import { useEffect, useState } from 'react';
 import type { Ticket } from '../types/Ticket';
 import { fetchPendingTickets, fetchLastTickets } from '../api/tickets';
-import useSound from 'use-sound';
-import tvCall from '../../../assets/sounds/TvCall.mp3'
 
 
-export const useTickets = () => {
+export const useTickets = (play: () => void) => {
   const [liveTickets, setLiveTickets] = useState<Ticket[]>([]);
   const [initialTickets, setInitialTickets] = useState<Ticket[]>([]);
   const [now, setNow] = useState(new Date());
-  const [play] = useSound(tvCall); // DEVE ESSERE FATTO COSI DA DOCUMENTAZIONE
 
 
   // orologio
@@ -39,7 +36,7 @@ export const useTickets = () => {
 
           if (newItems.length > 0) {
             play();
-            console.log('RUMORE');
+            console.log('suono riprodotto');
           }
           
           const combined = [...newItems, ...prev];
@@ -82,7 +79,3 @@ export const useTickets = () => {
     now,
   };
 };
-
-
-// play()
-// console.log('RUMORE')
