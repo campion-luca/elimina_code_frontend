@@ -42,10 +42,15 @@ const TvPage = () => {
       </div>
 
       <div className="w-3/4">
-        <div className="grid grid-cols-2 bg-blue-500 text-white text-lg ps-14 pb-8 pt-10">
-          <p className="text-8xl font-bold ps-9 text-shadow-lg">Numero</p>
-          <p className="text-8xl font-bold ps-25 text-shadow-lg">Sportello</p>
+        <div className="grid grid-cols-2 bg-blue-500 text-white text-lg pb-8 pt-10">
+          <div className="flex justify-center items-center">
+            <p className="text-8xl font-bold text-shadow-lg text-center">Numero</p>
+          </div>
+          <div className="flex justify-center items-center">
+            <p className="text-8xl font-bold text-shadow-lg text-center">Sportello</p>
+          </div>
         </div>
+
 
         <TicketDisplay  liveTickets={liveTickets} initialTickets={initialTickets} />
       </div>
