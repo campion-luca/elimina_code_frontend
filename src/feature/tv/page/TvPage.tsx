@@ -2,9 +2,12 @@ import logo from '@/assets/logo-AMAG-svg.svg';
 import TicketDisplay from '../components/TicketDisplay';
 import { useTickets } from '../hooks/useTickets';
 import { useEffect } from 'react';
+import useSound from 'use-sound';
+import tvCall from '../../../assets/sounds/tvCall.mp3'
 
 const TvPage = () => {
-  const { initialTickets, liveTickets, now } = useTickets();
+  const [play] = useSound(tvCall)
+  const { initialTickets, liveTickets, now } = useTickets(play);
 
   const goFullscreen = () => {
     const elem = document.documentElement as HTMLElement & {
